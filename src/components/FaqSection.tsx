@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useFadeIn } from '../hooks/useFadeIn';
-import { Plus, ShieldCheck, HelpCircle, Phone, Calendar, ArrowUpRight } from 'lucide-react';
+import { Plus, HelpCircle, Phone, ChevronDown, ChevronUp } from 'lucide-react';
 import { CLINIC_DATA } from '../data/clinicData';
 
 interface FaqSectionProps {
@@ -10,63 +10,36 @@ interface FaqSectionProps {
 export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
   const { ref, isVisible } = useFadeIn(0.15);
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [showAll, setShowAll] = useState(false);
 
-  const faqs = [
+  const allFaqs = [
     {
-      q: 'How do I book an appointment?',
-      a: (
-        <div className="space-y-3 pt-2 text-sm text-gray-700 leading-relaxed font-medium">
-          <p>
-            You can book online directly using the "Book Appointment" button on this website or call the clinic at{' '}
-            <a href={`tel:${CLINIC_DATA.phoneRaw}`} className="font-extrabold text-[#111318] underline">
-              {CLINIC_DATA.phone}
-            </a>
-            . We offer flexible same-week appointment slots and prompt confirmation.
-          </p>
-          <button
-            onClick={onOpenBooking}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#111318] text-[#E8F75B] hover:bg-[#E8F75B] hover:text-[#111318] rounded-full text-xs font-extrabold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
-          >
-            <span>Book Online Now</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      ),
+      q: 'Do you accept walk-in appointments?',
+      a: 'Appointments are recommended, but you can contact the clinic to check whether a same-day visit is possible.',
     },
     {
-      q: 'Where is the clinic located?',
-      a: (
-        <div className="space-y-2 pt-2 text-sm text-gray-700 leading-relaxed font-medium">
-          <p>
-            Dr. Deepal’s Dental Clinic is conveniently situated on the ground floor at Gate No. 2, L.D. Ruparel Marg, Malabar Hill, Mumbai (Near Priyadarshini Park).
-          </p>
-          <p className="text-xs text-gray-500">
-            Ground-floor step-free access makes visits comfortable for all age groups.
-          </p>
-        </div>
-      ),
+      q: 'What happens during my first visit?',
+      a: 'Your first visit starts with a conversation about your concerns, followed by an examination and a discussion of the next steps.',
     },
     {
-      q: 'What should I bring to my first visit?',
-      a: (
-        <div className="space-y-2 pt-2 text-sm text-gray-700 leading-relaxed font-medium">
-          <p>
-            Please bring any recent dental X-rays or records if you have them, along with a list of any current medications. If it is your first checkup, simply arrive 5 minutes early to get settled.
-          </p>
-        </div>
-      ),
+      q: 'Can I ask about treatment options before deciding?',
+      a: 'Of course. You can discuss the available options, what they involve, and any questions you have before deciding how you want to proceed.',
     },
     {
-      q: 'How long does a consultation take?',
-      a: (
-        <div className="space-y-2 pt-2 text-sm text-gray-700 leading-relaxed font-medium">
-          <p>
-            Standard initial consultations typically take between 30 to 45 minutes. This gives Dr. Deepal ample time to conduct an unhurried visual and digital exam, listen to your goals, and answer all questions clearly.
-          </p>
-        </div>
-      ),
+      q: 'What if I need to reschedule my appointment?',
+      a: 'Contact the clinic as early as possible and the team can help you find another suitable time.',
+    },
+    {
+      q: 'Can I get an estimate before starting treatment?',
+      a: 'Treatment costs can vary depending on what is needed. Ask the clinic about the expected cost before proceeding.',
+    },
+    {
+      q: 'How should I prepare for my first visit?',
+      a: 'Bring any relevant dental records or previous reports you have, and make a note of any concerns or questions you want to discuss.',
     },
   ];
+
+  const displayedFaqs = showAll ? allFaqs : allFaqs.slice(0, 4);
 
   return (
     <section
@@ -76,7 +49,7 @@ export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
     >
       <div
         id="faq-stage"
-        className={`w-full max-w-[1380px] mx-auto min-h-[520px] bg-[#BCE4BF] rounded-[36px] p-6 sm:p-10 md:p-14 shadow-xl border border-white/50 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative overflow-hidden transition-all duration-700 ${
+        className={`w-full max-w-[1380px] mx-auto min-h-[520px] bg-[#BCE4BF] rounded-[36px] p-6 sm:p-10 md:p-14 shadow-xl border border-white/50 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center relative overflow-hidden transition-all duration-700 ${
           isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
         style={{ transitionTimingFunction: 'cubic-bezier(0.22, 1, 0.36, 1)' }}
@@ -107,7 +80,7 @@ export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
               isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
             }`}
           >
-            Have a question before scheduling? Find answers to the most common patient inquiries below.
+            Have a question before scheduling? Find clear, helpful answers to the most common patient inquiries below.
           </p>
 
           <div
@@ -117,7 +90,7 @@ export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
           >
             <a
               href={`tel:${CLINIC_DATA.phoneRaw}`}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-[#111318] text-white hover:bg-[#E8F75B] hover:text-[#111318] rounded-full text-xs font-extrabold uppercase tracking-wider transition-all shadow-md"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#111318] text-white hover:bg-[#E8F75B] hover:text-[#111318] rounded-full text-xs font-extrabold uppercase tracking-wider transition-all shadow-md hover:-translate-y-0.5"
             >
               <Phone className="w-3.5 h-3.5" />
               <span>Call Reception</span>
@@ -127,7 +100,7 @@ export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
 
         {/* Right Column: Accordion */}
         <div className="lg:col-span-7 flex flex-col justify-center space-y-3.5">
-          {faqs.map((faq, idx) => {
+          {displayedFaqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
               <div
@@ -159,12 +132,29 @@ export default function FaqSection({ onOpenBooking }: FaqSectionProps) {
 
                 {isOpen && (
                   <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-slate-100 animate-fadeIn">
-                    {faq.a}
+                    <p className="text-sm text-gray-700 leading-relaxed font-medium">
+                      {faq.a}
+                    </p>
                   </div>
                 )}
               </div>
             );
           })}
+
+          {/* Expand / Collapse More Questions Toggle */}
+          <div className="pt-2 flex justify-center lg:justify-start">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-badge text-xs font-extrabold uppercase tracking-wider text-[#111318] hover:bg-white/50 transition-all duration-200 hover:-translate-y-0.5 shadow-sm cursor-pointer"
+            >
+              <span>{showAll ? 'Show Fewer Questions' : 'Show All Questions (6)'}</span>
+              {showAll ? (
+                <ChevronUp className="w-3.5 h-3.5" />
+              ) : (
+                <ChevronDown className="w-3.5 h-3.5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </section>
