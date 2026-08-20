@@ -24,7 +24,7 @@ export default function WhatToExpectSection() {
     {
       id: 1,
       number: '02',
-      title: 'ARRIVE',
+      title: 'VISIT',
       subtitle: 'Come in and get settled.',
       desc: 'Ground-floor access at Gate No. 2, Malabar Hill. Relax in our quiet, serene waiting lounge before being seated punctually at your appointment time.',
       image: ASSETS.clinicWaiting,
@@ -44,8 +44,8 @@ export default function WhatToExpectSection() {
     {
       id: 3,
       number: '04',
-      title: 'PLAN',
-      subtitle: 'Understand your next step clearly.',
+      title: 'NEXT STEP',
+      subtitle: 'Understand your care plan clearly.',
       desc: 'Receive transparent preventive advice, a clear breakdown of any recommended care, and straightforward scheduling for your regular checkup.',
       image: ASSETS.clinicChair,
       icon: Compass,

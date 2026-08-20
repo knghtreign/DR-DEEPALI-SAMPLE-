@@ -1,7 +1,6 @@
 import heroGlossyTooth from '../assets/images/hero_glossy_molar_workers_1787159277653.jpg';
-import heroPatientBlue from '../assets/images/hero_patient_blue_sweater_1787158178076.jpg';
+import heroPatientClean from '../assets/images/hero_patient_clean_portrait_1787203260459.jpg';
 import heroToothOld from '../assets/images/hero_tooth_cutout_1787153955373.jpg';
-import heroPatientOld from '../assets/images/hero_patient_cutout_1787153996917.jpg';
 import finalSmile from '../assets/images/final_radiant_smile_1787154151186.jpg';
 
 import clinicExterior from '../assets/images/clinic_exterior_gate_1787154117223.jpg';
@@ -26,9 +25,8 @@ import workerPolish from '../assets/images/worker_scrubs_polish_1787154313657.jp
 export const ASSETS = {
   // Hero Only (The ONE and ONLY section with the glossy tooth + workers)
   heroTooth: heroGlossyTooth,
-  heroPatient: heroPatientBlue,
+  heroPatient: heroPatientClean,
   heroToothLegacy: heroToothOld,
-  heroPatientLegacy: heroPatientOld,
   workerTopPolish,
   workerLeftScaler,
   workerSide,
