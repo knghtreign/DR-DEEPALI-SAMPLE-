@@ -1,118 +1,81 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import ScrollProgress from './components/ScrollProgress';
 import CursorFollower from './components/CursorFollower';
+import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
-import TrustRibbon from './components/TrustRibbon';
-import MeetClinicSection from './components/MeetClinicSection';
-import ScrollingMarqueeStrip from './components/ScrollingMarqueeStrip';
-import WhatToExpectSection from './components/WhatToExpectSection';
-import ToothTipCard from './components/ToothTipCard';
-import ServicesSection from './components/ServicesSection';
+import IntentSelectorSection from './components/IntentSelectorSection';
+import MouthExplorerSection from './components/MouthExplorerSection';
+import DecayProgressionSection from './components/DecayProgressionSection';
+import ProblemOutcomesSection from './components/ProblemOutcomesSection';
 import BeforeAfterSection from './components/BeforeAfterSection';
-import PatientDecisionSection from './components/PatientDecisionSection';
-import ClinicGallerySection from './components/ClinicGallerySection';
-import GoogleTrustSection from './components/GoogleTrustSection';
-import ClinicExplorerSection from './components/ClinicExplorerSection';
+import PeopleBehindSection from './components/PeopleBehindSection';
+import VisitTimelineSection from './components/VisitTimelineSection';
+import EditorialProofSection from './components/EditorialProofSection';
+import IDontKnowSection from './components/IDontKnowSection';
 import FaqSection from './components/FaqSection';
-import LocationSection from './components/LocationSection';
-import AppointmentSection from './components/AppointmentSection';
 import FinalCtaSection from './components/FinalCtaSection';
 import Footer from './components/Footer';
 import AppointmentModal from './components/AppointmentModal';
-import { CLINIC_DATA } from './data/clinicData';
-import { Phone, Calendar } from 'lucide-react';
+import ConfidenceMeter from './components/ConfidenceMeter';
+import FloatingAppointmentWidget from './components/FloatingAppointmentWidget';
 
 export default function App() {
   const [isBookingOpen, setIsBookingOpen] = useState(false);
-  const [showFloatingBar, setShowFloatingBar] = useState(false);
-  const [isAppointmentInView, setIsAppointmentInView] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 300) {
-        setShowFloatingBar(true);
-      } else {
-        setShowFloatingBar(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-
-    // Observer to hide floating bar when appointment section is in view
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        setIsAppointmentInView(entry.isIntersecting);
-      },
-      { threshold: 0.1 }
-    );
-
-    const aptEl = document.getElementById('appointment-section');
-    if (aptEl) {
-      observer.observe(aptEl);
-    }
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
-  }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#C9D7A6] font-['Manrope',sans-serif] text-[#111318] selection:bg-[#E8F75B] selection:text-[#111318] flex flex-col overflow-x-hidden">
-      {/* 00. Top Lime Scroll Progress Line & Subtle Desktop Cursor Follower */}
+    <div className="relative min-h-screen bg-[#F4F5F8] font-['Manrope',sans-serif] text-[#0E1015] selection:bg-[#E8F75B] selection:text-[#0E1015] flex flex-col overflow-x-hidden">
+      
+      {/* 00. Top Scroll Progress Indicator & Gentle Cursor Follower */}
       <ScrollProgress />
       <CursorFollower />
 
-      {/* 01 — HERO (Signature Tooth + 4 Miniature Specialists + Patient Cutout + Circular CTA ONLY HERE) */}
+      {/* 01. Integrated Dynamic Navigation Pill */}
+      <Navigation onOpenBooking={() => setIsBookingOpen(true)} />
+
+      {/* 02. HERO SECTION — EXACT 3D TOOTH PRESERVED + "Understand your mouth" Concept */}
       <HeroSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 02 — TRUST RIBBON (Continuous 30s Marquee with Verified Google Proof) */}
-      <TrustRibbon />
+      {/* 03. SECTION 1 — “WHAT BRINGS YOU HERE?” (Interactive Intent Navigation) */}
+      <IntentSelectorSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 03 — MEET THE CLINIC (“A clinic designed around your comfort” + 3 Glass Stats) */}
-      <MeetClinicSection onOpenBooking={() => setIsBookingOpen(true)} />
+      {/* 04. SECTION 2 — INTERACTIVE MOUTH EXPLORER (Plain-English Dental Anatomy) */}
+      <MouthExplorerSection />
 
-      {/* 04 — SUBTLE SCROLLING MARQUEE STRIP */}
-      <ScrollingMarqueeStrip theme="mint" />
+      {/* 05. SECTION 3 — “SEE WHAT HAPPENS” (Interactive Decay Progression Scrubber) */}
+      <DecayProgressionSection />
 
-      {/* 05 — WHAT TO EXPECT (4 Steps: 01 BOOK, 02 ARRIVE, 03 DISCUSS, 04 PLAN with real clinic photos) */}
-      <WhatToExpectSection />
+      {/* 06. SECTION 4 — “WHAT CAN WE DO?” (Outcome-First Treatment Guide) */}
+      <ProblemOutcomesSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 06 — PLAYFUL “TOOTH TIP” 3D FLIPPING CARD */}
-      <ToothTipCard />
-
-      {/* 07 — INTERACTIVE SERVICES (6 Cards with hover lift, image zoom, and smooth inline detail expansion) */}
-      <ServicesSection onOpenBooking={() => setIsBookingOpen(true)} />
-
-      {/* 08 — BEFORE & AFTER INTERACTION (Tasteful draggable comparison slider) */}
+      {/* 07. INTERACTIVE SCANNER — BEFORE & AFTER RESULTS COMPARISON */}
       <BeforeAfterSection />
 
-      {/* 09 — PATIENT DECISION GUIDE (“Before you book, here’s what you probably want to know”) */}
-      <PatientDecisionSection onOpenBooking={() => setIsBookingOpen(true)} />
+      {/* 08. SECTION 5 — “MEET THE PEOPLE” (The People Behind The Treatment) */}
+      <PeopleBehindSection />
 
-      {/* 10 — REAL CLINIC GALLERY (“See where you're going.” Editorial Collage & Lightbox) */}
-      <ClinicGallerySection />
+      {/* 09. SECTION 6 — “WHAT A VISIT ACTUALLY FEELS LIKE” (Interactive Journey Timeline) */}
+      <VisitTimelineSection />
 
-      {/* 11 — GOOGLE PROOF (Large 5.0 & 83 Reviews with Real Clinic Backdrop & Animated Counters) */}
-      <GoogleTrustSection />
+      {/* 10. SECTION 7 — REAL PEOPLE / PROOF (Editorial Testimonials) */}
+      <EditorialProofSection />
 
-      {/* 12 — CLINIC EXPLORER (Interactive Space Selectors) */}
-      <ClinicExplorerSection />
+      {/* 11. SECTION 8 — THE “I DON'T KNOW” EXPERIENCE (Guided 3-Question Diagnostic Starting Point) */}
+      <IDontKnowSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 13 — FAQ ACCORDION (“How do I book?”, “Where is the clinic?”, etc.) */}
+      {/* 12. FAQ ACCORDION (Clear, Patient-Centric Answers) */}
       <FaqSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 14 — LOCATION (Interactive Map & Malabar Hill Verified Address) */}
-      <LocationSection />
-
-      {/* 15 — APPOINTMENT (Dark Ink Stage & Direct Booking Form) */}
-      <AppointmentSection />
-
-      {/* 16 — FINAL CTA (“Make the next step simple.” Patient Photography & CTA) */}
+      {/* 13. FINAL CTA (“You don’t need to know what’s wrong. You just need to take the first step.”) */}
       <FinalCtaSection onOpenBooking={() => setIsBookingOpen(true)} />
 
-      {/* 17 — FOOTER (Verified Clinic Info, Hours, Address & Quick Links) */}
+      {/* 14. FOOTER (Ground Floor Malabar Hill Info, Hours, Navigation) */}
       <Footer onOpenBooking={() => setIsBookingOpen(true)} />
+
+      {/* Floating Confidence Meter (How much do you know about your visit?) */}
+      <ConfidenceMeter onOpenBooking={() => setIsBookingOpen(true)} />
+
+      {/* Persistent Floating Appointment Action Button */}
+      <FloatingAppointmentWidget onOpenBooking={() => setIsBookingOpen(true)} />
 
       {/* Interactive Global Appointment Modal */}
       <AppointmentModal
@@ -120,30 +83,6 @@ export default function App() {
         onClose={() => setIsBookingOpen(false)}
       />
 
-      {/* Floating Booking Control */}
-      {showFloatingBar && !isAppointmentInView && (
-        <div
-          id="floating-booking-control"
-          className="fixed bottom-6 right-6 z-40 flex items-center gap-3 bg-[#111318]/95 backdrop-blur-md text-white px-4 py-3 rounded-full shadow-2xl border border-white/20 animate-fadeIn"
-        >
-          <a
-            href={`tel:${CLINIC_DATA.phoneRaw}`}
-            className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white hover:text-[#E8F75B] transition-colors pr-2 border-r border-white/20"
-          >
-            <Phone className="w-3.5 h-3.5 text-[#E8F75B]" />
-            <span className="hidden sm:inline">{CLINIC_DATA.phone}</span>
-            <span className="sm:hidden">Call</span>
-          </a>
-
-          <button
-            onClick={() => setIsBookingOpen(true)}
-            className="flex items-center gap-1.5 bg-[#E8F75B] text-[#111318] px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider hover:bg-white transition-all shadow cursor-pointer"
-          >
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Book Visit</span>
-          </button>
-        </div>
-      )}
     </div>
   );
 }

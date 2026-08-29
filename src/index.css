@@ -1,6 +1,16 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    --bg-main: #F6F7F9;
+    --text-main: #0E1015;
+    --accent-lime: #E8F75B;
+    --accent-blue: #6EA8DA;
+    --accent-mint: #38C29E;
+    --surface-light: #FFFFFF;
+    --surface-subtle: #ECEEF2;
+  }
+
   * {
     font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   }
@@ -8,118 +18,148 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    background-color: #F4F5F8;
+    color: #0E1015;
+    overflow-x: hidden;
+  }
 }
 
-/* Glassmorphism utility classes */
-.glass-card {
-  background: rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  box-shadow: 0 12px 32px 0 rgba(0, 0, 0, 0.08);
+/* Glassmorphism & Surface utilities */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.05);
 }
 
-.glass-card-hover {
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.glass-card-hover:hover {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: rgba(255, 255, 255, 0.55);
-  box-shadow: 0 18px 40px 0 rgba(0, 0, 0, 0.14);
-  transform: translateY(-6px);
+.glass-panel-dark {
+  background: rgba(14, 16, 21, 0.88);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 48px -12px rgba(0, 0, 0, 0.4);
 }
 
 .glass-badge {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.65);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.8);
 }
 
-.glass-dark {
-  background: rgba(17, 19, 24, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+.glass-dark-badge {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
 }
 
-/* Fade-Up Motion System */
-.fade-up-heading {
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+/* Editorial Crosshairs & Dots */
+.editorial-crosshair {
+  position: relative;
 }
-.fade-up-heading.is-hidden {
-  opacity: 0;
-  transform: translateY(35px);
+.editorial-crosshair::before,
+.editorial-crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: rgba(14, 16, 21, 0.2);
 }
-.fade-up-heading.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.editorial-crosshair::before {
+  width: 10px;
+  height: 1px;
+  top: 50%;
+  left: -5px;
 }
-
-.fade-up-paragraph {
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fade-up-paragraph.is-hidden {
-  opacity: 0;
-  transform: translateY(20px);
-}
-.fade-up-paragraph.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.editorial-crosshair::after {
+  width: 1px;
+  height: 10px;
+  top: -5px;
+  left: 50%;
 }
 
-.fade-up-image {
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.fade-up-image.is-hidden {
-  opacity: 0;
-  transform: scale(1.04);
-}
-.fade-up-image.is-visible {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.fade-up-card {
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, box-shadow 0.3s;
-}
-.fade-up-card.is-hidden {
-  opacity: 0;
-  transform: translateY(25px);
-}
-.fade-up-card.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Continuous Marquee */
-@keyframes marquee {
-  0% {
-    transform: translateX(0%);
+/* Bloop morphing keyframes */
+@keyframes bloopMorph1 {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
   }
-  100% {
-    transform: translateX(-50%);
+  33% {
+    transform: scale(1.06, 0.94) rotate(4deg);
+  }
+  66% {
+    transform: scale(0.95, 1.05) rotate(-4deg);
   }
 }
 
-.animate-marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
+.animate-bloop-morph-1 {
+  animation: bloopMorph1 18s ease-in-out infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+@keyframes bloopMorph2 {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.08, 0.92) rotate(-8deg);
+  }
 }
 
-.animate-marquee-slow {
-  display: flex;
-  width: max-content;
-  animation: marquee 45s linear infinite;
+.animate-bloop-morph-2 {
+  animation: bloopMorph2 15s ease-in-out infinite;
 }
 
-/* Circular CTA Slow Continuous Rotation */
+/* Interactive Navigation Object */
+.interactive-nav-object {
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-nav-object:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+}
+
+/* Animations */
+@keyframes floatToothGlossy {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+.animate-float-tooth {
+  animation: floatToothGlossy 5.2s ease-in-out infinite;
+}
+
+@keyframes floatPatientCustom {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-patient {
+  animation: floatPatientCustom 5s ease-in-out infinite;
+}
+
+@keyframes floatCtaButton {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-cta {
+  animation: floatCtaButton 4s ease-in-out infinite;
+}
+
 @keyframes spinSlowLinear {
   0% {
     transform: rotate(0deg);
@@ -137,116 +177,25 @@
   animation-duration: 9s;
 }
 
-/* 3D Card Flip for Tooth Tip */
-.perspective-1000 {
-  perspective: 1000px;
-}
-
-.transform-style-3d {
-  transform-style: preserve-3d;
-}
-
-.backface-hidden {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.rotate-y-180 {
-  transform: rotateY(180deg);
-}
-
-/* Hero Ambient Floating Animations */
-@keyframes floatToothGlossy {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
+@keyframes driftDashedLines {
+  0% {
+    transform: translateX(0px);
   }
   50% {
-    transform: translateY(-9px) rotate(0.4deg);
+    transform: translateX(20px);
+  }
+  100% {
+    transform: translateX(0px);
   }
 }
 
-.animate-float-tooth {
-  animation: floatToothGlossy 5.2s ease-in-out infinite;
+.animate-drift-lines {
+  animation: driftDashedLines 12s ease-in-out infinite;
 }
 
-@keyframes floatWorker1Custom {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(1.2deg);
-  }
-}
-.animate-float-w1 {
-  animation: floatWorker1Custom 4.2s ease-in-out infinite;
-}
-
-@keyframes floatWorker2Custom {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(-1.5deg);
-  }
-}
-.animate-float-w2 {
-  animation: floatWorker2Custom 4.8s ease-in-out infinite;
-}
-
-@keyframes floatWorker3Custom {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-5px) rotate(1deg);
-  }
-}
-.animate-float-w3 {
-  animation: floatWorker3Custom 5.2s ease-in-out infinite;
-}
-
-@keyframes floatWorker4Custom {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-7px) rotate(-1.2deg);
-  }
-}
-.animate-float-w4 {
-  animation: floatWorker4Custom 4.6s ease-in-out infinite;
-}
-
-@keyframes floatPatientCustom {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-.animate-float-patient {
-  animation: floatPatientCustom 5.2s ease-in-out infinite;
-}
-
-/* Floating Circular Button Ambient Float */
-@keyframes floatCtaButton {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-float-cta {
-  animation: floatCtaButton 4s ease-in-out infinite;
-}
-
-/* Sparkle & Micro-particles */
 @keyframes sparkleGlow {
   0%, 100% {
-    opacity: 0.25;
+    opacity: 0.3;
     transform: scale(0.85);
   }
   50% {
@@ -265,34 +214,12 @@
   animation: sparkleGlow 4.2s ease-in-out 1.8s infinite;
 }
 
-@keyframes riseParticle {
-  0% {
-    transform: translateY(0px) scale(0.8);
-    opacity: 0;
-  }
-  50% {
-    opacity: 0.7;
-  }
-  100% {
-    transform: translateY(-30px) scale(1.1);
-    opacity: 0;
-  }
-}
-
-.animate-particle-1 {
-  animation: riseParticle 4s ease-out infinite;
-}
-.animate-particle-2 {
-  animation: riseParticle 4.8s ease-out 1.2s infinite;
-}
-
-/* Subtle Floating Decorative Elements */
 @keyframes floatSlowOrb {
   0%, 100% {
     transform: translate(0px, 0px);
   }
   50% {
-    transform: translate(12px, -15px);
+    transform: translate(14px, -16px);
   }
 }
 
@@ -300,22 +227,6 @@
   animation: floatSlowOrb 14s ease-in-out infinite;
 }
 
-@keyframes pulseGlow {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(1.08);
-    opacity: 1;
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulseGlow 2.5s ease-in-out infinite;
-}
-
-/* Click Ripple Effect */
 @keyframes rippleEffect {
   0% {
     transform: scale(0.8);
@@ -331,56 +242,19 @@
   animation: rippleEffect 0.6s cubic-bezier(0, 0.2, 0.8, 1) forwards;
 }
 
-/* Nav Link Underline Animation */
-.nav-link-hover {
-  position: relative;
-}
-
-.nav-link-hover::after {
-  content: '';
-  position: absolute;
-  bottom: -4px;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background-color: #111318;
-  border-radius: 2px;
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.nav-link-hover:hover::after {
-  width: 100%;
-}
-
-/* Image Clip Reveal Classes */
-.clip-reveal-init {
-  opacity: 0;
-  clip-path: inset(0 0 100% 0);
-  transform: scale(1.04);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.clip-reveal-active {
-  opacity: 1;
-  clip-path: inset(0 0 0 0);
-  transform: scale(1);
-}
-
-/* Custom scrollbar */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #C9D7A6;
+  background: #F0F2F5;
 }
 ::-webkit-scrollbar-thumb {
-  background: #6EA8DA;
+  background: #C4C8D2;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #111318;
+  background: #0E1015;
 }
 
 /* Reduced motion preference */
